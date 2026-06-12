@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://example.com/#home</loc></url>
+  <url><loc>https://example.com/#videos</loc></url>
+  <url><loc>https://example.com/#categories</loc></url>
+  <url><loc>https://example.com/#about</loc></url>
+  <url><loc>https://example.com/#video/alpine-light</loc></url>
+  <url><loc>https://example.com/#video/coastline-from-above</loc></url>
+  <url><loc>https://example.com/#video/tokyo-between-trains</loc></url>
+  <url><loc>https://example.com/#video/summer-table</loc></url>
+  <url><loc>https://example.com/#video/desk-to-film</loc></url>
+  <url><loc>https://example.com/#video/iceland-road-notes</loc></url>
+</urlset>

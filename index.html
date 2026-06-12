@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Moments with Søren | Cinematic Personal Video Journal</title>
+    <meta
+      name="description"
+      content="Documenting life through video. Travel, drone footage, ski trips, family moments, and personal adventures."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Moments with Søren" />
+    <meta
+      property="og:description"
+      content="A cinematic personal archive of travel, drone footage, ski trips, family moments, and creative projects."
+    />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80" />
+    <meta name="theme-color" content="#0A0A0A" />
+    <link rel="canonical" href="./" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader-mark"></div>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+      <a class="brand" href="#home" aria-label="Moments with Søren home">Moments with Søren</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#videos">Videos</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About</a>
+        <a class="admin-link" href="#admin">Admin</a>
+      </nav>
+    </header>
+
+    <main id="app" tabindex="-1"></main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>Moments with Søren</strong>
+        <p>A cinematic archive of life experiences.</p>
+      </div>
+      <a href="#sitemap" id="sitemapLink">Generate sitemap</a>
+    </footer>
+
+    <template id="homeTemplate">
+      <section class="hero page-section" data-route="home">
+        <video
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          poster="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80"
+        >
+          <source src="https://cdn.coverr.co/videos/coverr-flying-over-a-snowy-mountain-4261/1080p.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-shade"></div>
+        <div class="hero-content reveal">
+          <p class="eyebrow">Cinematic personal archive</p>
+          <h1>Moments with Søren</h1>
+          <p class="hero-copy">Documenting life through video. Travel, drone footage, ski trips, family moments, and personal adventures.</p>
+          <a class="button primary" href="#videos">Explore Videos</a>
+        </div>
+        <a class="scroll-cue" href="#featured" aria-label="Scroll to featured videos"></a>
+      </section>
+
+      <section class="content-band" id="featured">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Featured Videos</p>
+          <h2>Selected chapters from the archive</h2>
+        </div>
+        <div class="video-grid featured-grid" data-featured></div>
+      </section>
+
+      <section class="content-band muted-band">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Categories</p>
+          <h2>Stories by atmosphere</h2>
+        </div>
+        <div class="category-grid" data-categories></div>
+      </section>
+
+      <section class="content-band">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Latest Adventures</p>
+          <h2>Newest uploads</h2>
+        </div>
+        <div class="video-grid" data-latest></div>
+      </section>
+    </template>
+
+    <template id="videosTemplate">
+      <section class="page-hero compact">
+        <div class="reveal">
+          <p class="eyebrow">Video Journal</p>
+          <h1>Every recorded adventure</h1>
+          <p>Search, filter, and revisit moments across travel, drone flights, ski trips, family days, and personal projects.</p>
+        </div>
+      </section>
+      <section class="content-band gallery-tools-wrap">
+        <div class="gallery-tools reveal">
+          <label class="search-box">
+            <span>Search</span>
+            <input id="searchInput" type="search" placeholder="Find a film, place, or memory" autocomplete="off" />
+          </label>
+          <div class="filter-row" id="filterRow"></div>
+          <label class="sort-box">
+            <span>Sort</span>
+            <select id="sortSelect">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="title">Title</option>
+            </select>
+          </label>
+        </div>
+        <div class="video-grid" id="galleryGrid"></div>
+        <div class="empty-state" id="emptyState" hidden>No videos match this view.</div>
+      </section>
+    </template>
+
+    <template id="detailTemplate">
+      <section class="detail-page" id="detailPage"></section>
+    </template>
+
+    <template id="categoriesTemplate">
+      <section class="page-hero compact">
+        <div class="reveal">
+          <p class="eyebrow">Categories</p>
+          <h1>Follow the feeling</h1>
+          <p>Each collection gathers videos by the kind of memory they hold.</p>
+        </div>
+      </section>
+      <section class="content-band">
+        <div class="category-grid" data-categories></div>
+      </section>
+    </template>
+
+    <template id="aboutTemplate">
+      <section class="about-hero">
+        <div class="profile-frame reveal">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80" alt="Portrait placeholder for Søren" />
+        </div>
+        <div class="about-copy reveal">
+          <p class="eyebrow">About</p>
+          <h1>Life, filmed with intention</h1>
+          <p>
+            Moments with Søren is a personal video journal built around presence: the quiet morning before a flight,
+            the wind above a coastline, the first chairlift of the day, and the small family moments worth keeping.
+          </p>
+          <p>
+            My passion is documenting experiences with a cinematic eye and a practical curiosity for technology,
+            cameras, drones, editing, and the craft of turning ordinary days into lasting stories.
+          </p>
+          <div class="interest-list">
+            <span>Travel</span><span>Drone flying</span><span>Skiing</span><span>Technology</span><span>Video creation</span>
+          </div>
+        </div>
+      </section>
+      <section class="content-band muted-band">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Timeline</p>
+          <h2>Adventures and milestones</h2>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </section>
+    </template>
+
+    <template id="adminLoginTemplate">
+      <section class="page-hero compact">
+        <div class="reveal">
+          <p class="eyebrow">Admin</p>
+          <h1>Private access</h1>
+          <p>Sign in to manage videos, categories, thumbnails, and featured moments.</p>
+        </div>
+      </section>
+      <section class="content-band login-wrap">
+        <form class="admin-form login-form reveal" id="adminLoginForm">
+          <label>Username<input id="adminUsername" autocomplete="username" required /></label>
+          <label>Password<input id="adminPassword" type="password" autocomplete="current-password" required /></label>
+          <button class="button primary" type="submit">Unlock Admin</button>
+          <p class="admin-note login-error" id="loginError" hidden>Wrong username or password.</p>
+        </form>
+      </section>
+    </template>
+
+    <template id="adminTemplate">
+      <section class="page-hero compact">
+        <div class="reveal">
+          <p class="eyebrow">Admin</p>
+          <h1>Manage the archive</h1>
+          <p>Create, edit, delete, feature, and categorize videos. Add Supabase credentials in the code to persist online.</p>
+          <button class="button ghost admin-logout" type="button" id="adminLogout">Log out</button>
+        </div>
+      </section>
+      <section class="admin-layout content-band">
+        <form class="admin-form reveal" id="videoForm">
+          <input type="hidden" id="videoId" />
+          <label>Title<input id="title" required /></label>
+          <label>Description<textarea id="description" required rows="3"></textarea></label>
+          <label>Full article<textarea id="content" required rows="8"></textarea></label>
+          <div class="form-row">
+            <label>Date<input id="date" type="date" required /></label>
+            <label>Category<select id="category"></select></label>
+          </div>
+          <label>Thumbnail URL<input id="thumbnail_url" type="url" required /></label>
+          <label>Video URL<input id="video_url" type="url" required /></label>
+          <label class="check-line"><input id="featured" type="checkbox" /> Mark as featured</label>
+          <div class="form-actions">
+            <button class="button primary" type="submit">Save Video</button>
+            <button class="button ghost" type="button" id="resetForm">Clear</button>
+          </div>
+          <p class="admin-note" id="adminStatus">Using local browser storage until Supabase is configured.</p>
+        </form>
+        <div class="admin-list reveal">
+          <h2>Videos</h2>
+          <div id="adminVideos"></div>
+        </div>
+      </section>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
