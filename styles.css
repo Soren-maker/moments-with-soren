@@ -704,6 +704,11 @@ select:focus {
   font-size: 0.86rem;
 }
 
+.field-hint {
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 0.78rem;
+}
+
 .admin-video-row {
   display: grid;
   grid-template-columns: 84px 1fr auto;

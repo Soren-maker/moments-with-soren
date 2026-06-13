@@ -306,10 +306,41 @@ function renderVideos() {
   updateGallery();
 }
 
+function getEmbeddableVideoUrl(rawUrl) {
+  try {
+    const url = new URL(rawUrl);
+    const host = url.hostname.replace(/^www\./, "");
+
+    if (host === "youtu.be") {
+      const id = url.pathname.split("/").filter(Boolean)[0];
+      return id ? `https://www.youtube.com/embed/${id}` : null;
+    }
+
+    if (host === "youtube.com" || host === "m.youtube.com") {
+      const id = url.searchParams.get("v");
+      if (id) return `https://www.youtube.com/embed/${id}`;
+      const shortsMatch = url.pathname.match(/^\/shorts\/([^/?]+)/);
+      if (shortsMatch) return `https://www.youtube.com/embed/${shortsMatch[1]}`;
+      const embedMatch = url.pathname.match(/^\/embed\/([^/?]+)/);
+      if (embedMatch) return `https://www.youtube.com/embed/${embedMatch[1]}`;
+    }
+
+    if (host === "vimeo.com" || host === "player.vimeo.com") {
+      const id = url.pathname.split("/").filter(Boolean).find((part) => /^\d+$/.test(part));
+      return id ? `https://player.vimeo.com/video/${id}` : null;
+    }
+  } catch (error) {
+    return null;
+  }
+
+  return null;
+}
+
 function videoEmbed(video) {
   const url = video.video_url;
-  if (url.includes("youtube.com") || url.includes("youtu.be") || url.includes("vimeo.com")) {
-    return `<iframe src="${escapeHtml(url)}" title="${escapeHtml(video.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+  const embedUrl = getEmbeddableVideoUrl(url);
+  if (embedUrl) {
+    return `<iframe src="${escapeHtml(embedUrl)}" title="${escapeHtml(video.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
   }
   return `<video controls preload="metadata" poster="${escapeHtml(video.thumbnail_url)}"><source src="${escapeHtml(url)}" type="video/mp4" /></video>`;
 }
